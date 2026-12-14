@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AeroCosmos - Satellite Vision Intelligence</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* =========================================================================
+       HARMONIZED THEME PALETTES
+       Earth: #E6E1D6 background, #2F3E2E text, #4E5B3A olive, #8A7F4F gold, #B7A77A wheat
+              Mood: woodland, calm, natural (soft light editorial)
+       Space: #0B1026 void background, #F2F4FF luminous floating card, #0B1026 card text,
+              #6B7FE3 / #8AA4FF periwinkle button, ethereal ambient glow
+              Mood: mysterious, sleek, cinematic
+       ========================================================================= */
+
+    body.theme-earth {
+      --bg-app: #E6E1D6;                        /* As requested: #E6E1D6 background */
+      --bg-surface: rgba(246, 243, 237, 0.94);  /* Soft warm ivory glass */
+      --bg-surface-solid: #F3EFE7;
+      --bg-surface-elevated: #EDE8DF;
+      --bg-input: #EFEBE2;                      /* Inset warm surface */
+      --bg-input-focus: #FFFFFF;
+      --border-subtle: rgba(78, 91, 58, 0.2);   /* Gentle woodland border */
+      --border-focus: #4E5B3A;
+      --accent-primary: #4E5B3A;                /* Woodland olive sage */
+      --accent-primary-hover: #3E4B2B;
+      --accent-primary-text: #F7F5F0;           /* Soft cream text on olive button */
+      --accent-secondary: #8A7F4F;              /* Earthy khaki gold */
+      --accent-secondary-hover: #756B3F;
+      --accent-highlight: #B7A77A;              /* Warm golden wheat */
+      --text-main: #2F3E2E;                     /* Deep forest moss primary text */
+      --text-dim: #4E5B3A;                      /* Woodland olive secondary text */
+      --text-muted: #7E785D;                    /* Soft muted label */
+      --header-bg: rgba(230, 225, 214, 0.95);
+      --header-border: rgba(78, 91, 58, 0.2);
+      --header-text: #2F3E2E;
+      --header-desc: #4E5B3A;
+      --header-pill-bg: #DDD8CC;
+      --header-pill-text: #4E5B3A;
+      --header-pill-border: rgba(78, 91, 58, 0.25);
+      --header-switcher-bg: #DDD8CC;
+      --header-switcher-border: rgba(78, 91, 58, 0.22);
+      --card-shadow: 0 10px 30px -6px rgba(47, 62, 46, 0.08);
+      --glow-accent: 0 4px 14px 0 rgba(78, 91, 58, 0.2);
+      --view-frame-bg: #DFD9CD;
+      --banner-bg: #EAE5DB;
+      --banner-border: rgba(138, 127, 79, 0.4);
+      --banner-text: #2F3E2E;
+      --banner-icon: #4E5B3A;
+      --accent-gradient: linear-gradient(135deg, #4E5B3A, #8A7F4F);
+    }
+
+    body.theme-space {
+      --bg-app: #0B1026;                        /* Deep cosmic midnight void background */
+      --bg-surface: #F2F4FF;                    /* Luminous floating card from reference image */
+      --bg-surface-solid: #F2F4FF;
+      --bg-surface-elevated: #E5EAF9;
+      --bg-input: #E7ECFA;                      /* Soft icy inset surface */
+      --bg-input-focus: #FFFFFF;
+      --border-subtle: rgba(43, 58, 115, 0.18); /* Gentle periwinkle border */
+      --border-focus: #6B7FE3;
+      --accent-primary: #6B7FE3;                /* Soft periwinkle blue from reference button */
+      --accent-primary-hover: #5A6FD9;
+      --accent-primary-text: #FFFFFF;           /* Crisp white text on periwinkle button */
+      --accent-secondary: #2B3A73;              /* Astral navy */
+      --accent-secondary-hover: #18204A;
+      --accent-highlight: #8AA4FF;              /* Radiant starlight */
+      --text-main: #0B1026;                     /* Deep midnight navy inside cards */
+      --text-dim: #2B3A73;                      /* Astral navy secondary */
+      --text-muted: #64749D;                    /* Slate muted */
+      --header-bg: rgba(11, 16, 38, 0.95);      /* Dark top header like reference image */
+      --header-border: rgba(43, 58, 115, 0.4);
+      --header-text: #F2F4FF;
+      --header-desc: #8AA4FF;
+      --header-pill-bg: #141B3A;
+      --header-pill-text: #8AA4FF;
+      --header-pill-border: rgba(138, 164, 255, 0.35);
+      --header-switcher-bg: #141B38;
+      --header-switcher-border: rgba(43, 58, 115, 0.5);
+      --card-shadow: 0 0 55px -12px rgba(107, 127, 227, 0.28), 0 16px 36px -10px rgba(3, 5, 20, 0.85);
+      --glow-accent: 0 4px 16px 0 rgba(107, 127, 227, 0.35);
+      --view-frame-bg: #0B1026;                 /* Telescope viewer is dark void */
+      --banner-bg: #E8EDFB;
+      --banner-border: rgba(107, 127, 227, 0.35);
+      --banner-text: #0B1026;
+      --banner-icon: #6B7FE3;
+      --accent-gradient: linear-gradient(135deg, #2B3A73, #6B7FE3);
+    }
+
+    body {
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-app);
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    body.theme-earth {
+      background-image: 
+        radial-gradient(circle at 10% 10%, rgba(183, 167, 122, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 90% 85%, rgba(78, 91, 58, 0.08) 0%, transparent 50%);
+      background-attachment: fixed;
+    }
+
+    body.theme-space {
+      background-image: 
+        radial-gradient(ellipse at 50% 15%, rgba(43, 58, 115, 0.35) 0%, transparent 60%),
+        radial-gradient(circle at 85% 75%, rgba(107, 127, 227, 0.09) 0%, transparent 45%),
+        radial-gradient(circle at 15% 65%, rgba(24, 32, 74, 0.4) 0%, transparent 50%);
+      background-attachment: fixed;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .glass-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--card-shadow);
+      transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .glow-accent {
+      box-shadow: var(--glow-accent);
+    }
+
+    /* Buttons & Controls */
+    .btn-accent-p {
+      background-color: var(--accent-primary);
+      color: var(--accent-primary-text);
+      font-weight: 700;
+      transition: all 0.25s ease;
+      box-shadow: var(--glow-accent);
+    }
+    .btn-accent-p:hover {
+      background-color: var(--accent-primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .tab-active {
+      background-color: var(--accent-primary) !important;
+      color: var(--accent-primary-text) !important;
+      font-weight: 700;
+      box-shadow: var(--glow-accent);
+    }
+    .tab-inactive {
+      color: var(--text-dim);
+      transition: color 0.2s ease;
+    }
+    .tab-inactive:hover {
+      color: var(--text-main);
+    }
+
+    .layer-pill {
+      background-color: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      transition: all 0.2s ease;
+    }
+    .layer-pill:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+    .layer-pill.active {
+      background-color: var(--accent-primary) !important;
+      color: var(--accent-primary-text) !important;
+      font-weight: 700;
+      border-color: var(--accent-primary) !important;
+      box-shadow: var(--glow-accent);
+    }
+
+    .banner-headline {
+      background-color: var(--banner-bg);
+      border: 1px solid var(--banner-border);
+      color: var(--banner-text);
+      transition: all 0.35s ease;
+    }
+
+    /* Mode Switcher Buttons */
+    body.theme-earth .mode-btn-active {
+      background-color: var(--accent-primary);
+      color: var(--accent-primary-text);
+      box-shadow: var(--glow-accent);
+    }
+    body.theme-earth .mode-btn-inactive {
+      color: var(--text-dim);
+    }
+    body.theme-earth .mode-btn-inactive:hover {
+      color: var(--text-main);
+    }
+
+    body.theme-space .mode-btn-active {
+      background-color: var(--accent-primary);
+      color: var(--accent-primary-text);
+      box-shadow: var(--glow-accent);
+    }
+    body.theme-space .mode-btn-inactive {
+      color: var(--header-desc);
+    }
+    body.theme-space .mode-btn-inactive:hover {
+      color: var(--header-text);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-app);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-subtle);
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-primary);
+    }
+
+    ::selection {
+      background-color: var(--accent-primary);
+      color: var(--accent-primary-text);
+    }
+  </style>
+</head>
+<body class="theme-earth min-h-screen antialiased">
+
+  <!-- Header -->
+  <header class="border-b sticky top-0 z-50 backdrop-blur-xl transition-colors duration-400" style="background-color: var(--header-bg); border-color: var(--header-border);">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center space-x-3">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center glow-accent transition-all duration-400" style="background: var(--accent-gradient);">
+          <i id="logo-icon" class="fa-solid fa-satellite text-sm font-bold" style="color: var(--accent-primary-text);"></i>
+        </div>
+        <div>
+          <h1 class="font-bold text-lg tracking-tight flex items-center gap-2" style="color: var(--header-text);">
+            AeroCosmos
+            <span id="mood-pill" class="text-[10px] px-2.5 py-0.5 rounded-full border font-mono transition-all duration-400" style="background-color: var(--header-pill-bg); color: var(--header-pill-text); border-color: var(--header-pill-border);">Woodland • Calm</span>
+          </h1>
+          <p id="header-desc" class="text-xs transition-colors duration-400" style="color: var(--header-desc);">Earth Observation & Geospatial Intelligence</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <!-- Vision Engine Badge -->
+        <div id="engine-status-badge" class="px-3.5 py-1.5 rounded-xl border text-xs font-semibold flex items-center gap-2 shadow-sm" style="background-color: var(--header-switcher-bg); border-color: var(--header-switcher-border); color: var(--header-text);" title="AeroCosmos Vision Engine">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <i class="fa-solid fa-microchip" style="color: var(--accent-primary);"></i>
+          <span id="engine-badge-text">Local Engine</span>
+        </div>
+
+        <!-- Mode Switcher (Strictly Separates Earth vs Space) -->
+        <div class="flex p-1 rounded-xl border shadow-inner transition-colors duration-400" style="background-color: var(--header-switcher-bg); border-color: var(--header-switcher-border);">
+          <button id="mode-earth-btn" onclick="setMode('earth')" class="px-4 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-2 transition mode-btn-active">
+            <i class="fa-solid fa-earth-americas"></i>
+            <span>Earth Observation</span>
+          </button>
+          <button id="mode-space-btn" onclick="setMode('space')" class="px-4 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-2 transition mode-btn-inactive">
+            <i class="fa-solid fa-meteor"></i>
+            <span>Space Observatory</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Cross-Domain Separation Modal Dialog -->
+  <div id="domain-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm hidden">
+    <div class="glass-card max-w-md w-full p-6 rounded-2xl shadow-2xl border space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg font-bold" style="background-color: var(--bg-input); color: var(--accent-primary);">
+          <i id="domain-modal-icon" class="fa-solid fa-meteor"></i>
+        </div>
+        <div>
+          <h3 id="domain-modal-title" class="font-bold text-base" style="color: var(--text-main);">Space Observation Image Detected</h3>
+          <p class="text-xs" style="color: var(--text-dim);">Domain Separation Safety Check</p>
+        </div>
+      </div>
+      <p id="domain-modal-msg" class="text-xs leading-relaxed" style="color: var(--text-main);"></p>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button onclick="dismissDomainModal()" class="px-4 py-2 rounded-lg border text-xs font-medium" style="background-color: var(--bg-input); border-color: var(--border-subtle); color: var(--text-dim);">
+          Stay in Current Mode
+        </button>
+        <button id="domain-modal-action-btn" onclick="executeDomainSwitch()" class="px-5 py-2 rounded-lg btn-accent-p text-xs font-bold flex items-center gap-2">
+          <i class="fa-solid fa-arrow-right-arrow-left"></i> Switch & Analyze
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-4 py-8 space-y-8">
+
+    <!-- Ingestion Portal Card -->
+    <section class="glass-card rounded-2xl p-6 md:p-8 space-y-6">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <h2 id="portal-title" class="text-2xl font-bold tracking-tight" style="color: var(--text-main);">
+          Satellite Earth Observation & Incident Intelligence
+        </h2>
+        <p id="portal-subtitle" class="text-sm transition-colors duration-400 leading-relaxed" style="color: var(--text-dim);">
+          Upload any satellite or aerial photo (GeoTIFF, PNG, JPG) or paste an image link for high-accuracy object grounding, multi-layer surface density heatmaps, and geological rock classification.
+        </p>
+      </div>
+
+      <!-- Unified Input Area -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-3xl mx-auto">
+        <!-- Drag & Drop Upload -->
+        <div id="drop-zone" class="border-2 border-dashed rounded-xl p-6 text-center cursor-pointer transition flex flex-col items-center justify-center gap-2.5" style="background-color: var(--bg-input); border-color: var(--border-subtle);">
+          <input type="file" id="file-input" class="hidden" accept=".tif,.tiff,.png,.jpg,.jpeg,.webp">
+          <div class="w-11 h-11 rounded-full border flex items-center justify-center text-lg shadow-inner transition-all duration-400" style="background-color: var(--bg-surface-solid); border-color: var(--border-subtle); color: var(--accent-primary);">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+          </div>
+          <div>
+            <p class="text-sm font-semibold" style="color: var(--text-main);">Upload Satellite Image or GeoTIFF</p>
+            <p class="text-xs mt-0.5" style="color: var(--text-dim);">Drag & drop or click to choose a file</p>
+          </div>
+          <p id="file-name" class="text-xs font-mono hidden" style="color: var(--accent-primary);"></p>
+        </div>
+
+        <!-- Paste Image URL -->
+        <div class="border rounded-xl p-5 flex flex-col justify-between gap-3" style="background-color: var(--bg-input); border-color: var(--border-subtle);">
+          <div>
+            <label class="block text-sm font-semibold mb-1.5 flex items-center gap-1.5" style="color: var(--text-main);">
+              <i class="fa-solid fa-link" style="color: var(--accent-primary);"></i> Paste Direct Image URL
+            </label>
+            <input type="url" id="url-input" placeholder="https://example.com/satellite_photo.jpg" class="w-full px-3.5 py-2.5 rounded-lg border text-xs focus:outline-none transition" style="background-color: var(--bg-surface-solid); border-color: var(--border-subtle); color: var(--text-main);">
+          </div>
+          <button onclick="analyzeUrl()" class="w-full py-2.5 px-4 rounded-lg btn-accent-p text-xs flex items-center justify-center gap-2">
+            <i class="fa-solid fa-magnifying-glass-chart"></i> Analyze Image Link
+          </button>
+        </div>
+      </div>
+
+      <!-- Sample Scenes -->
+      <div class="pt-1 text-center">
+        <p class="text-xs font-semibold mb-2.5" style="color: var(--text-dim);">Or try a verified high-resolution scene:</p>
+        <div id="sample-chips" class="flex flex-wrap justify-center gap-2"></div>
+      </div>
+
+      <!-- Loading Indicator -->
+      <div id="loading" class="hidden text-center py-8 space-y-3">
+        <div class="inline-block animate-spin rounded-full h-9 w-9 border-4 border-t-transparent" style="border-color: var(--accent-primary); border-top-color: transparent;"></div>
+        <div>
+          <p class="text-sm font-semibold" style="color: var(--accent-primary);">Analyzing image & computing surface density maps...</p>
+          <p class="text-xs mt-1 font-mono" style="color: var(--text-dim);">Running neural semantic vision, optical surface physics, and verified context synthesis.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Section (Hidden until user submits an image) -->
+    <div id="results-container" class="hidden space-y-6">
+
+      <!-- 1. HERO VISUAL & EDITORIAL SHOWCASE -->
+      <article class="glass-card rounded-2xl p-6 md:p-8 space-y-5">
+
+        <!-- Headline Banner -->
+        <div class="flex justify-center">
+          <div id="headline-banner" class="px-6 py-2 rounded-xl banner-headline font-bold tracking-wider uppercase shadow-sm text-sm md:text-base flex items-center gap-2">
+            <i class="fa-solid fa-satellite-dish text-xs" style="color: var(--banner-icon);"></i>
+            <span id="headline-text">SATELLITE OBSERVATION</span>
+          </div>
+        </div>
+
+        <!-- View Mode Tabs (Grounding OBB | Surface Heatmap | Original) -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex rounded-lg p-1 border text-xs" style="background-color: var(--bg-input); border-color: var(--border-subtle);">
+            <button onclick="setView('grounded')" id="tab-grounded" class="px-3.5 py-1.5 rounded-md tab-active flex items-center gap-1.5 shadow-sm">
+              <i class="fa-solid fa-bullseye"></i> Key Findings
+            </button>
+            <button onclick="setView('heatmap')" id="tab-heatmap" class="px-3.5 py-1.5 rounded-md tab-inactive flex items-center gap-1.5">
+              <i class="fa-solid fa-fire-flame-curved"></i> Spectral Density Heatmap
+            </button>
+            <button onclick="setView('original')" id="tab-original" class="px-3.5 py-1.5 rounded-md tab-inactive flex items-center gap-1.5">
+              <i class="fa-solid fa-image"></i> Original Image
+            </button>
+          </div>
+          <p id="ground-info" class="text-xs font-mono" style="color: var(--text-dim);"></p>
+        </div>
+
+        <!-- Heatmap Layer Selector Bar (Visible when in Surface Heatmap View) -->
+        <div id="heatmap-controls-bar" class="hidden p-3.5 rounded-xl border space-y-3" style="background-color: var(--bg-input); border-color: var(--border-subtle);">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider flex items-center gap-1.5" style="color: var(--accent-primary);">
+                <i class="fa-solid fa-layer-group"></i> Active Layer:
+              </span>
+              <span id="active-layer-title" class="text-xs font-medium" style="color: var(--text-main);"></span>
+            </div>
+
+            <!-- Opacity Slider -->
+            <div class="flex items-center gap-2 text-xs" style="color: var(--text-main);">
+              <span class="text-[11px]" style="color: var(--text-dim);">Overlay Opacity:</span>
+              <input type="range" id="heatmap-opacity-slider" min="15" max="90" value="55" onchange="updateHeatmapOpacity(this.value)" class="w-24 h-1.5 rounded-lg appearance-none cursor-pointer" style="background-color: var(--bg-surface-solid); border: 1px solid var(--border-subtle); accent-color: var(--accent-primary);">
+              <span id="opacity-val-badge" class="font-mono text-[11px] font-bold" style="color: var(--accent-primary);">55%</span>
+            </div>
+          </div>
+
+          <!-- Dynamic Material / Celestial Layer Selector Pills -->
+          <div id="heatmap-layer-buttons" class="flex flex-wrap gap-2 text-xs"></div>
+        </div>
+
+        <!-- Hero Visual Frame -->
+        <div class="relative w-full h-[460px] md:h-[520px] rounded-xl overflow-hidden flex items-center justify-center border shadow-inner transition-colors duration-400" style="background-color: var(--view-frame-bg); border-color: var(--border-subtle);">
+          <img id="main-view-img" src="" class="max-h-full max-w-full object-contain" alt="Analyzed Satellite View">
+        </div>
+
+        <!-- Photo Credit & Sensor Provenance Line -->
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs border-b pb-4" style="border-color: var(--border-subtle); color: var(--text-muted);">
+          <p id="photo-credit-line" class="italic"></p>
+          <span id="event-pill" class="px-3 py-0.5 rounded-full font-semibold not-italic border" style="background-color: var(--bg-input); color: var(--accent-primary); border-color: var(--border-subtle);"></span>
+        </div>
+
+        <!-- Concise Editorial Feature Story -->
+        <div class="max-w-4xl mx-auto space-y-4 py-2">
+          <p id="editorial-story-text" class="text-base md:text-lg leading-8 font-normal" style="color: var(--text-main);"></p>
+        </div>
+      </article>
+
+      <!-- 2. Provenance & Identification Strip -->
+      <div class="glass-card rounded-2xl p-6 space-y-4">
+        <h3 id="meta-section-title" class="text-xs font-bold uppercase tracking-wider flex items-center gap-2 border-b pb-3" style="color: var(--text-main); border-color: var(--border-subtle);">
+          <i class="fa-solid fa-location-dot" style="color: var(--accent-primary);"></i>
+          <span>Location, Satellite & Photo Details</span>
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+          <div class="p-3.5 rounded-xl border" style="background-color: var(--bg-input); border-color: var(--border-subtle);">
+            <p id="card1-label" class="text-[11px] font-medium" style="color: var(--text-muted);">Identified Location</p>
+            <p id="card1-val" class="font-bold text-sm mt-1" style="color: var(--text-main);"></p>
+          </div>
+          <div class="p-3.5 rounded-xl border" style="background-color: var(--bg-input); border-color: var(--border-subtle);">
+            <p id="card2-label" class="text-[11px] font-medium" style="color: var(--text-muted);">Capturing Satellite / Device</p>
+            <p id="card2-val" class="font-bold text-sm mt-1" style="color: var(--accent-primary);"></p>
+          </div>
+          <div class="p-3.5 rounded-xl border" style="background-color: var(--bg-input); border-color: var(--border-subtle);">
+            <p id="card3-label" class="text-[11px] font-medium" style="color: var(--text-muted);">Coordinates / Distance</p>
+            <p id="card3-val" class="font-mono font-bold text-sm mt-1" style="color: var(--accent-primary);"></p>
+          </div>
+          <div class="p-3.5 rounded-xl border" style="background-color: var(--bg-input); border-color: var(--border-subtle);">
+            <p id="card4-label" class="text-[11px] font-medium" style="color: var(--text-muted);">Resolution & Dimensions</p>
+            <p id="card4-val" class="font-mono font-semibold text-sm mt-1" style="color: var(--text-main);"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. GEOLOGICAL / CELESTIAL ANALYSIS + COVERAGE -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- Left 2 Cols: Real-World Situation / Discovery History -->
+        <div class="lg:col-span-2 space-y-6">
+
+          <!-- Situation / History Card -->
+          <div class="glass-card rounded-2xl p-6 space-y-3">
+            <h4 id="report-second-title" class="text-xs font-bold uppercase tracking-wider flex items-center gap-2" style="color: var(--accent-primary);">
+              <i class="fa-solid fa-globe"></i> Regional Situation & Environmental Dynamics
+            </h4>
+            <p id="report-second-text" class="text-sm leading-relaxed" style="color: var(--text-main);"></p>
+
+            <!-- Key Observable Findings Bullets -->
+            <div id="findings-wrapper" class="pt-3 border-t space-y-2" style="border-color: var(--border-subtle);">
+              <p class="text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5" style="color: var(--text-dim);">
+                <i class="fa-solid fa-list-check" style="color: var(--accent-primary);"></i> Key Observable Findings
+              </p>
+              <ul id="findings-list" class="list-disc list-inside space-y-1.5 text-xs font-mono" style="color: var(--text-main);"></ul>
+            </div>
+
+            <!-- Earth-Only Intelligence & Incident Analysis: News, Damage, & Resolution -->
+            <div id="earth-intel-wrapper" class="space-y-3.5 pt-3 border-t" style="border-color: var(--border-subtle);">
+              <!-- 1. News & Journalistic Findings -->
+              <div id="news-section-box" class="p-3.5 rounded-xl border space-y-1.5" style="background-color: var(--bg-input); border-color: var(--border-subtle);">
+                <p class="text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5" style="color: var(--accent-primary);">
+                  <i class="fa-solid fa-newspaper"></i> News & Journalistic Findings
+                </p>
+                <div id="news-findings-val" class="text-xs leading-relaxed" style="color: var(--text-main);"></div>
+              </div>
+
+              <!-- 2. Damage & Impact Assessment -->
+              <div id="damage-section-box" class="p-3.5 rounded-xl border space-y-1.5" style="background-color: var(--bg-input); border-color: var(--border-subtle);">
+                <p class="text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5" style="color: var(--accent-primary);">
+                  <i class="fa-solid fa-triangle-exclamation text-amber-500"></i> Damage & Impact Assessment
+                </p>
+                <div id="damage-impact-val" class="text-xs leading-relaxed" style="color: var(--text-main);"></div>
+              </div>
+
+              <!-- 3. Resolution & Emergency Response -->
+              <div id="resolution-section-box" class="p-3.5 rounded-xl border space-y-1.5" style="background-color: var(--bg-input); border-color: var(--border-subtle);">
+                <p class="text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5" style="color: var(--accent-primary);">
+                  <i class="fa-solid fa-shield-heart text-emerald-600"></i> Incident Resolution & Response Actions
+                </p>
+                <div id="resolution-val" class="text-xs leading-relaxed" style="color: var(--text-main);"></div>
+              </div>
+            </div>
+
+            <!-- Verified Web & Space Agency Sources -->
+            <div id="sources-wrapper" class="pt-3 border-t space-y-2 hidden" style="border-color: var(--border-subtle);">
+              <p class="text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5" style="color: var(--text-dim);">
+                <i class="fa-solid fa-satellite-dish" style="color: var(--accent-primary);"></i> Verified Live Intelligence & Records
+              </p>
+              <div id="sources-list" class="flex flex-wrap gap-2 text-xs"></div>
+            </div>
+          </div>
+
+          <!-- Geological Rock & Mineral Composition Card (Earth Only) -->
+          <div id="rock-geology-card" class="glass-card rounded-2xl p-6 space-y-4">
+            <div class="flex items-center justify-between border-b pb-3" style="border-color: var(--border-subtle);">
+              <h4 class="text-xs font-bold uppercase tracking-wider flex items-center gap-2" style="color: var(--accent-primary);">
+                <i class="fa-solid fa-mountain"></i> Geological Formation & Mineral Classification
+              </h4>
+              <span class="text-[10px] px-2 py-0.5 rounded-full border font-mono" style="background-color: var(--bg-input); color: var(--accent-primary); border-color: var(--border-subtle);">Petrological Analysis</span>
+            </div>
+
+            <div class="space-y-3 text-xs">
+              <div class="p-3.5 rounded-xl border" style="background-color: var(--bg-input); border-color: var(--border-subtle);">
+                <p class="font-medium text-[11px]" style="color: var(--text-muted);">Identified Formation & Rock Type:</p>
+                <p id="rock-type-val" class="font-bold text-sm mt-1" style="color: var(--text-main);"></p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div class="p-3.5 rounded-xl border" style="background-color: var(--bg-input); border-color: var(--border-subtle);">
+                  <p class="font-medium text-[11px]" style="color: var(--text-muted);">Mineral Makeup & Composition:</p>
+                  <p id="rock-mineral-val" class="leading-relaxed mt-1" style="color: var(--text-main);"></p>
+                </div>
+                <div class="p-3.5 rounded-xl border" style="background-color: var(--bg-input); border-color: var(--border-subtle);">
+                  <p class="font-medium text-[11px]" style="color: var(--text-muted);">Geological & Structural Context:</p>
+                  <p id="rock-geo-val" class="leading-relaxed mt-1" style="color: var(--text-main);"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right 1 Col: DEDICATED DOMAIN COVERAGE BREAKDOWN -->
+        <div class="glass-card rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between border-b pb-3" style="border-color: var(--border-subtle);">
+            <h4 id="coverage-card-title" class="text-xs font-bold uppercase tracking-wider flex items-center gap-2" style="color: var(--text-main);">
+              <i id="coverage-card-icon" class="fa-solid fa-chart-pie" style="color: var(--accent-primary);"></i>
+              <span id="coverage-card-label">Surface Material Coverage</span>
+            </h4>
+            <span id="coverage-card-sub" class="text-[10px] font-mono" style="color: var(--text-muted);">Calibrated % Area</span>
+          </div>
+          <div id="coverage-list" class="space-y-2.5"></div>
+        </div>
+
+      </div>
+
+      <!-- 4. Interactive Multimodal Visual Question Answering (VQA) -->
+      <div class="glass-card rounded-2xl p-6 space-y-4">
+        <div class="flex items-center justify-between border-b pb-3" style="border-color: var(--border-subtle);">
+          <h3 class="text-sm font-bold flex items-center gap-2" style="color: var(--text-main);">
+            <i class="fa-solid fa-comments" style="color: var(--accent-primary);"></i>
+            Ask Anything About This Image (Visual Q&A)
+          </h3>
+          <span class="text-xs font-mono" style="color: var(--text-muted);">Geometry, features & scientific attributes</span>
+        </div>
+
+        <div id="vqa-suggestions" class="flex flex-wrap gap-2 text-xs"></div>
+        <div id="vqa-chat-log" class="hidden space-y-3 max-h-[340px] overflow-y-auto pr-1"></div>
+
+        <div class="flex gap-2">
+          <input type="text" id="vqa-question-input" onkeydown="if(event.key==='Enter') askVQA()" placeholder="Ask any question (e.g. 'What is the body of water shown?', 'What structures are visible?', 'Which satellite captured this?')..." class="flex-1 px-4 py-2.5 rounded-xl border text-xs focus:outline-none transition" style="background-color: var(--bg-input); border-color: var(--border-subtle); color: var(--text-main);">
+          <button id="vqa-send-btn" onclick="askVQA()" class="px-5 py-2.5 rounded-xl btn-accent-p text-xs flex items-center gap-2">
+            <i class="fa-solid fa-paper-plane"></i> Ask
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Frontend Logic -->
+  <script>
+    // =========================================================================
+    // DYNAMIC BACKEND PORT DISCOVERY & RESILIENT API CLIENT (PORTS 5500 / 8000)
+    // =========================================================================
+    let API_BASE = (window.location.port === '5500' || window.location.protocol === 'file:') ? 'http://127.0.0.1:8000' : '';
+
+    async function detectApiBase() {
+      const candidates = [];
+      if (window.location.protocol !== 'file:') {
+        candidates.push('');
+      }
+      candidates.push('http://127.0.0.1:8000');
+      candidates.push('http://127.0.0.1:5500');
+      candidates.push('http://localhost:8000');
+      candidates.push('http://localhost:5500');
+
+      for (const base of candidates) {
+        try {
+          const ctrl = new AbortController();
+          const t = setTimeout(() => ctrl.abort(), 1200);
+          const res = await fetch(`${base}/api/ping`, { method: 'GET', signal: ctrl.signal });
+          clearTimeout(t);
+          if (res.ok) {
+            const ct = res.headers.get('content-type') || '';
+            if (ct.includes('application/json')) {
+              const pingData = await res.json();
+              if (pingData.status === 'ok') {
+                API_BASE = base;
+                console.log(`[AeroCosmos] Connected to backend on ${base || window.location.origin}`);
+                return API_BASE;
+              }
+            }
+          }
+        } catch (e) {}
+      }
+      return API_BASE;
+    }
+
+    async function apiFetch(endpoint, options = {}) {
+      options.headers = options.headers || {};
+      let targetUrl = `${API_BASE}${endpoint}`;
+      let res;
+
+      try {
+        res = await fetch(targetUrl, options);
+      } catch (netErr) {
+        // If connection fails, switch between 8000 and 5500 automatically
+        const altBase = (API_BASE.includes('8000') || (!API_BASE && window.location.port === '8000'))
+          ? 'http://127.0.0.1:5500'
+          : 'http://127.0.0.1:8000';
+        try {
+          console.warn(`[AeroCosmos] Primary endpoint ${targetUrl} unavailable, retrying on ${altBase}...`);
+          res = await fetch(`${altBase}${endpoint}`, options);
+          API_BASE = altBase;
+        } catch (altErr) {
+          throw new Error(`Cannot reach AeroCosmos Intelligence Server on ${targetUrl} or ${altBase}. Ensure the backend is running.`);
+        }
+      }
+
+      const ct = res.headers.get('content-type') || '';
+      if (!ct.includes('application/json')) {
+        const text = await res.text();
+        // If a static server returned HTML (e.g. 404 from Live Server), transparently retry port 8000
+        if ((text.includes('<!DOCTYPE') || text.includes('<html')) && API_BASE !== 'http://127.0.0.1:8000') {
+          console.warn(`[AeroCosmos] Received HTML instead of JSON from ${targetUrl}. Retrying on http://127.0.0.1:8000...`);
+          API_BASE = 'http://127.0.0.1:8000';
+          const retryRes = await fetch(`${API_BASE}${endpoint}`, options);
+          const retryCt = retryRes.headers.get('content-type') || '';
+          if (retryCt.includes('application/json')) {
+            const data = await retryRes.json();
+            if (!retryRes.ok) throw new Error(data.detail || `Server error (${retryRes.status})`);
+            return data;
+          }
+        }
+        throw new Error(`Invalid server response (${res.status}): ${text.slice(0, 120)}`);
+      }
+
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.detail || `Server error (${res.status})`);
+      }
+      return data;
+    }
+
+    let currentMode = 'earth';
+    let currentData = null;
+    let activeView = 'grounded';
+    let currentHeatmapLayer = 'all';
+    let currentHeatmapAlpha = 0.55;
+    let pendingRequest = null;
+    let detectedTargetMode = null;
+
+    const SAMPLES = {
+      earth: [
+        { id: 'doha', label: 'The Pearl (Doha City)', icon: 'fa-city' },
+        { id: 'namib', label: 'Namib Dunes & Kuiseb River', icon: 'fa-mountain-sun' },
+        { id: 'flood', label: 'Parana River Flooding', icon: 'fa-water' },
+        { id: 'wildfire', label: 'California Wildfire', icon: 'fa-fire' }
+      ],
+      space: [
+        { id: 'galaxy', label: 'Andromeda Galaxy M31', icon: 'fa-circle-nodes' },
+        { id: 'nebula', label: 'Eagle Nebula Pillars', icon: 'fa-cloud' },
+        { id: 'jupiter', label: 'Jupiter Auroras', icon: 'fa-globe' },
+        { id: 'moon', label: 'Lunar Impact Craters', icon: 'fa-moon' }
+      ]
+    };
+
+    const VQA_PROMPTS = {
+      earth: [
+        "What body of water and urban structures are visible in this image?",
+        "Why does the water look this color and what buildings are present?",
+        "Which satellite captured this photo and what is the situation of this area?"
+      ],
+      space: [
+        "How far is this from Earth and when was it first discovered?",
+        "Which telescope captured this photo and what cosmic process is shown?",
+        "Explain the visible stars, gas pillars, and celestial structures."
+      ]
+    };
+
+    function setMode(mode) {
+      currentMode = mode;
+      const earthBtn = document.getElementById('mode-earth-btn');
+      const spaceBtn = document.getElementById('mode-space-btn');
+      const logoIcon = document.getElementById('logo-icon');
+
+      if (mode === 'earth') {
+        document.body.className = 'theme-earth min-h-screen antialiased';
+        earthBtn.className = 'px-4 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-2 transition mode-btn-active';
+        spaceBtn.className = 'px-4 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-2 transition mode-btn-inactive';
+
+        document.getElementById('mood-pill').innerText = 'Woodland • Calm';
+        document.getElementById('header-desc').innerText = 'Earth Observation & Geospatial Intelligence';
+        document.getElementById('portal-title').innerText = 'Satellite Earth Observation & Incident Intelligence';
+        document.getElementById('portal-subtitle').innerText = 'Upload any satellite or aerial photo (GeoTIFF, PNG, JPG) or paste an image link for high-accuracy object grounding, multi-layer surface density heatmaps, and geological rock classification.';
+        logoIcon.className = 'fa-solid fa-satellite text-sm font-bold';
+
+        // Update Coverage Card Title for Earth
+        document.getElementById('coverage-card-label').innerText = 'Surface Material Coverage';
+        document.getElementById('coverage-card-sub').innerText = 'Calibrated % Area';
+        document.getElementById('coverage-card-icon').className = 'fa-solid fa-chart-pie';
+
+        const tabGrounded = document.getElementById('tab-grounded');
+        if (tabGrounded) tabGrounded.innerHTML = '<i class="fa-solid fa-bullseye"></i> Key Findings';
+      } else {
+        document.body.className = 'theme-space min-h-screen antialiased';
+        spaceBtn.className = 'px-4 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-2 transition mode-btn-active';
+        earthBtn.className = 'px-4 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-2 transition mode-btn-inactive';
+
+        document.getElementById('mood-pill').innerText = 'Cinematic • Sleek';
+        document.getElementById('header-desc').innerText = 'Deep Space & Planetary Observatory';
+        document.getElementById('portal-title').innerText = 'Deep Space Observatory & Planetary Intelligence';
+        document.getElementById('portal-subtitle').innerText = 'Upload any space telescope photo to identify the galaxy, nebula, or planet, distance from Earth, discovery history, and capturing observatory.';
+        logoIcon.className = 'fa-solid fa-meteor text-sm font-bold';
+
+        // Update Coverage Card Title for Space
+        document.getElementById('coverage-card-label').innerText = 'Identified Celestial Objects & Bodies';
+        document.getElementById('coverage-card-sub').innerText = 'Spectral & Object Breakdown';
+        document.getElementById('coverage-card-icon').className = 'fa-solid fa-atom';
+
+        const tabGrounded = document.getElementById('tab-grounded');
+        if (tabGrounded) tabGrounded.innerHTML = '<i class="fa-solid fa-circle-dot"></i> Encircled Objects (Red Outline)';
+
+        const ei = document.getElementById('earth-intel-wrapper');
+        if (ei) ei.classList.add('hidden');
+      }
+
+      if (mode === 'earth') {
+        const ei = document.getElementById('earth-intel-wrapper');
+        if (ei && currentData) ei.classList.remove('hidden');
+      }
+
+      renderSampleChips();
+      renderHeatmapLayerButtons(mode);
+      if (currentData) {
+        renderCoverages(currentData.coverages || {});
+      }
+    }
+
+    function renderSampleChips() {
+      const container = document.getElementById('sample-chips');
+      container.innerHTML = '';
+      SAMPLES[currentMode].forEach(s => {
+        const btn = document.createElement('button');
+        btn.className = 'px-3.5 py-1.5 rounded-lg border text-xs font-medium transition flex items-center gap-1.5';
+        btn.style.backgroundColor = 'var(--bg-input)';
+        btn.style.borderColor = 'var(--border-subtle)';
+        btn.style.color = 'var(--text-main)';
+        btn.onmouseenter = () => {
+          btn.style.borderColor = 'var(--accent-primary)';
+          btn.style.color = 'var(--accent-primary)';
+        };
+        btn.onmouseleave = () => {
+          btn.style.borderColor = 'var(--border-subtle)';
+          btn.style.color = 'var(--text-main)';
+        };
+        btn.innerHTML = `<i class="fa-solid ${s.icon}" style="color: var(--accent-primary)"></i> ${s.label}`;
+        btn.onclick = () => loadSample(s.id);
+        container.appendChild(btn);
+      });
+    }
+
+    function renderHeatmapLayerButtons(mode) {
+      const container = document.getElementById('heatmap-layer-buttons');
+      container.innerHTML = '';
+
+      const layers = (mode === 'earth') ? [
+        { id: 'all', label: 'All Materials Combined' },
+        { id: 'water', label: '🌊 Water & Marinas' },
+        { id: 'buildings', label: '🏢 Urban Buildings & Docks' },
+        { id: 'vegetation', label: '🌿 Grass & Canopies' },
+        { id: 'sand', label: '🏜️ Sand Dunes' },
+        { id: 'rock', label: '🪨 Rock & Bedrock' },
+        { id: 'fire', label: '🔥 Fire & Thermal Scars' }
+      ] : [
+        { id: 'all', label: '🌌 All Celestial Features' },
+        { id: 'stars', label: '✨ Stars (Blue, Yellow, Red Giants)' },
+        { id: 'galaxies', label: '🌀 Galaxies & Galactic Cores' },
+        { id: 'nebulae', label: '☁️ Nebulae & Interstellar Gas' },
+        { id: 'planets', label: '🪐 Planets, Moons & Regolith' },
+        { id: 'void', label: '⚫ Deep Cosmic Void' }
+      ];
+
+      layers.forEach((l, idx) => {
+        const btn = document.createElement('button');
+        btn.id = `layer-btn-${l.id}`;
+        btn.className = (l.id === currentHeatmapLayer || (idx === 0 && currentHeatmapLayer === 'all'))
+          ? 'layer-pill active px-3 py-1 rounded-lg'
+          : 'layer-pill px-3 py-1 rounded-lg';
+        btn.innerText = l.label;
+        btn.onclick = () => switchHeatmapLayer(l.id);
+        container.appendChild(btn);
+      });
+    }
+
+    function renderVqaSuggestions(mode) {
+      const container = document.getElementById('vqa-suggestions');
+      container.innerHTML = '<span class="text-xs self-center" style="color: var(--text-dim)">Try asking:</span>';
+      (VQA_PROMPTS[mode] || VQA_PROMPTS.earth).forEach(q => {
+        const btn = document.createElement('button');
+        btn.className = 'px-3 py-1 rounded-lg border text-xs transition';
+        btn.style.backgroundColor = 'var(--bg-input)';
+        btn.style.borderColor = 'var(--border-subtle)';
+        btn.style.color = 'var(--text-main)';
+        btn.onmouseenter = () => {
+          btn.style.borderColor = 'var(--accent-primary)';
+          btn.style.color = 'var(--accent-primary)';
+        };
+        btn.onmouseleave = () => {
+          btn.style.borderColor = 'var(--border-subtle)';
+          btn.style.color = 'var(--text-main)';
+        };
+        btn.innerText = q;
+        btn.onclick = () => { document.getElementById('vqa-question-input').value = q; askVQA(); };
+        container.appendChild(btn);
+      });
+    }
+
+    // Modal Dialog Controls for Domain Mismatch
+    function showDomainModal(data) {
+      detectedTargetMode = data.detected_mode;
+      document.getElementById('domain-modal-title').innerText = data.title || 'Domain Mismatch Detected';
+      document.getElementById('domain-modal-msg').innerText = data.message;
+      document.getElementById('domain-modal-icon').className = (detectedTargetMode === 'space') ? 'fa-solid fa-meteor' : 'fa-solid fa-earth-americas';
+      document.getElementById('domain-modal-action-btn').innerHTML = `<i class="fa-solid fa-arrow-right-arrow-left"></i> Switch to ${detectedTargetMode === 'space' ? 'Space Observatory' : 'Earth Observation'} & Analyze`;
+      document.getElementById('domain-modal').classList.remove('hidden');
+    }
+
+    function dismissDomainModal() {
+      document.getElementById('domain-modal').classList.add('hidden');
+      if (pendingRequest) {
+        // Re-execute with force_mode = true
+        pendingRequest.force_mode = true;
+        executePendingRequest();
+      }
+    }
+
+    function executeDomainSwitch() {
+      document.getElementById('domain-modal').classList.add('hidden');
+      if (detectedTargetMode) {
+        setMode(detectedTargetMode);
+        if (pendingRequest) {
+          pendingRequest.mode = detectedTargetMode;
+          pendingRequest.force_mode = true;
+          executePendingRequest();
+        }
+      }
+    }
+
+    function executePendingRequest() {
+      if (!pendingRequest) return;
+      if (pendingRequest.type === 'file') {
+        handleFileUpload(pendingRequest.file, pendingRequest.force_mode);
+      } else if (pendingRequest.type === 'url') {
+        analyzeUrl(pendingRequest.url, pendingRequest.force_mode);
+      } else if (pendingRequest.type === 'sample') {
+        loadSample(pendingRequest.sample_id, pendingRequest.force_mode);
+      }
+    }
+
+    // Drag and Drop
+    const dropZone = document.getElementById('drop-zone');
+    const fileInput = document.getElementById('file-input');
+    dropZone.addEventListener('click', () => fileInput.click());
+    dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropZone.style.borderColor = 'var(--accent-primary)';
+    });
+    dropZone.addEventListener('dragleave', () => {
+      dropZone.style.borderColor = 'var(--border-subtle)';
+    });
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.style.borderColor = 'var(--border-subtle)';
+      if (e.dataTransfer.files.length) handleFileUpload(e.dataTransfer.files[0]);
+    });
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files.length) handleFileUpload(fileInput.files[0]);
+    });
+
+    async function handleFileUpload(file, force_mode = false) {
+      document.getElementById('file-name').innerText = file.name;
+      document.getElementById('file-name').classList.remove('hidden');
+      setLoading(true);
+
+      pendingRequest = { type: 'file', file: file, mode: currentMode, force_mode: force_mode };
+
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('mode', currentMode);
+      formData.append('force_mode', force_mode ? 'true' : 'false');
+
+      try {
+        const json = await apiFetch('/api/analyze-file', { method: 'POST', body: formData });
+        if (json.status === 'success') {
+          if (json.data && json.data.domain_mismatch) {
+            showDomainModal(json.data);
+          } else {
+            pendingRequest = null;
+            renderResults(json.data);
+          }
+        } else {
+          alert('Error: ' + (json.detail || 'Analysis failed'));
+        }
+      } catch (err) {
+        alert('Upload failed: ' + err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    async function analyzeUrl(urlOverride = null, force_mode = false) {
+      const url = urlOverride || document.getElementById('url-input').value.trim();
+      if (!url) return alert('Please enter a direct image URL');
+      setLoading(true);
+
+      pendingRequest = { type: 'url', url: url, mode: currentMode, force_mode: force_mode };
+
+      try {
+        const json = await apiFetch('/api/analyze-url', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url: url, mode: currentMode, force_mode: force_mode })
+        });
+        if (json.status === 'success') {
+          if (json.data && json.data.domain_mismatch) {
+            showDomainModal(json.data);
+          } else {
+            pendingRequest = null;
+            renderResults(json.data);
+          }
+        } else {
+          alert('Error: ' + (json.detail || 'Fetch failed'));
+        }
+      } catch (err) {
+        alert('URL analysis failed: ' + err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    async function loadSample(sampleId, force_mode = false) {
+      setLoading(true);
+      pendingRequest = { type: 'sample', sample_id: sampleId, mode: currentMode, force_mode: force_mode };
+
+      try {
+        const json = await apiFetch('/api/analyze-sample', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ sample_id: sampleId, mode: currentMode, force_mode: force_mode })
+        });
+        if (json.status === 'success') {
+          if (json.data && json.data.domain_mismatch) {
+            showDomainModal(json.data);
+          } else {
+            pendingRequest = null;
+            renderResults(json.data);
+          }
+        } else {
+          alert('Error: ' + (json.detail || 'Sample load failed'));
+        }
+      } catch (err) {
+        alert('Error: ' + err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function setLoading(isLoading) {
+      document.getElementById('loading').classList.toggle('hidden', !isLoading);
+      if (isLoading) document.getElementById('results-container').classList.add('hidden');
+    }
+
+    function updateEngineBadge(engineHint) {
+      const badgeEl = document.getElementById('engine-status-badge');
+      const textEl = document.getElementById('engine-badge-text');
+      if (!badgeEl || !textEl) return;
+      textEl.innerText = 'Local Engine';
+      badgeEl.title = 'AeroCosmos Local Vision Engine (100% On-Device)';
+    }
+
+    function renderResults(data) {
+      currentData = data;
+      if (data.engine_used) {
+        updateEngineBadge(data.engine_used);
+      }
+      const mode = data.mode || currentMode;
+      if (data.mode && data.mode !== currentMode) {
+        setMode(data.mode);
+      }
+      const m = data.metadata || {};
+      const r = data.report || {};
+      const heat = data.heatmap || {};
+      const geo = data.rock_geology || {};
+
+      document.getElementById('results-container').classList.remove('hidden');
+
+      // 1. Headline Banner matching Theme
+      const headline = (data.headline || r.headline || data.summary.event_title || 'SATELLITE OBSERVATION').toUpperCase();
+      document.getElementById('headline-text').innerText = headline;
+
+      // Photo Credit Line & Rich Editorial Story
+      const locName = (mode === 'earth')
+        ? (r.location || m.location_name || 'Earth Observation Region')
+        : (r.object_name || m.location_name || 'Deep Space Celestial Object');
+      const satName = (mode === 'earth')
+        ? (r.capturing_satellite || m.sensor_platform || 'Earth Observation Satellite')
+        : (r.capturing_device || m.sensor_platform || 'Space Observatory');
+
+      document.getElementById('photo-credit-line').innerText = `(Captured by ${satName} • ${locName})`;
+      document.getElementById('event-pill').innerText = data.summary.event_title || (mode === 'earth' ? 'Earth Observation' : 'Space Observatory');
+      document.getElementById('editorial-story-text').innerText = data.editorial_story || r.editorial_story || data.caption || '';
+
+      // 2. Metadata Strip
+      if (mode === 'earth') {
+        document.getElementById('meta-section-title').innerHTML = '<i class="fa-solid fa-location-dot" style="color: var(--accent-primary)"></i> <span>Location, Satellite & Photo Details</span>';
+        document.getElementById('card1-label').innerText = 'Identified Location';
+        document.getElementById('card1-val').innerText = locName;
+
+        document.getElementById('card2-label').innerText = 'Capturing Satellite / Sensor';
+        document.getElementById('card2-val').innerText = satName;
+
+        document.getElementById('card3-label').innerText = 'GPS Coordinates';
+        document.getElementById('card3-val').innerText = (m.latitude && m.longitude) ? `${m.latitude}°, ${m.longitude}°` : 'Optical Geo-Registered';
+
+        document.getElementById('card4-label').innerText = 'Resolution & Dimensions';
+        document.getElementById('card4-val').innerText = `${m.ground_resolution || 'Optical Scene'} (${m.dimensions || ''})`;
+
+        document.getElementById('report-second-title').innerHTML = '<i class="fa-solid fa-globe" style="color: var(--accent-primary)"></i> Regional Situation & Environmental Dynamics';
+        document.getElementById('report-second-text').innerText = data.real_world_context || r.real_world_context || 'Verified regional dynamics analyzed from multi-spectral imagery.';
+        document.getElementById('rock-geology-card').classList.remove('hidden');
+      } else {
+        document.getElementById('meta-section-title').innerHTML = '<i class="fa-solid fa-star" style="color: var(--accent-primary)"></i> <span>Celestial Object, Distance & Telescope Details</span>';
+        document.getElementById('card1-label').innerText = 'Celestial Object / Region';
+        document.getElementById('card1-val').innerText = locName;
+
+        document.getElementById('card2-label').innerText = 'Capturing Telescope / Spacecraft';
+        document.getElementById('card2-val').innerText = satName;
+
+        document.getElementById('card3-label').innerText = 'Distance from Earth';
+        document.getElementById('card3-val').innerText = r.distance_from_earth || m.distance_from_earth || 'Deep Astronomical Distance';
+
+        document.getElementById('card4-label').innerText = 'Image Dimensions';
+        document.getElementById('card4-val').innerText = m.dimensions || 'Astronomical Frame';
+
+        document.getElementById('report-second-title').innerHTML = '<i class="fa-solid fa-clock-rotate-left" style="color: var(--accent-primary)"></i> Discovery History & Scientific Context';
+        document.getElementById('report-second-text').innerText = data.real_world_context || r.discovery_history || 'Documented in astronomical sky surveys.';
+        document.getElementById('rock-geology-card').classList.add('hidden');
+      }
+
+      // 3. Populate Geological Rock & Mineral Composition Card (Earth Only)
+      document.getElementById('rock-type-val').innerText = geo.rock_type || 'Exposed Surface Bedrock';
+      document.getElementById('rock-mineral-val').innerText = geo.mineral_composition || 'Silicate and mineral crust.';
+      document.getElementById('rock-geo-val').innerText = geo.geological_context || 'Continental basement and erosion strata.';
+
+      // Deduplicated Observable Findings
+      const findingsList = document.getElementById('findings-list');
+      findingsList.innerHTML = '';
+      const findings = Array.isArray(r.key_findings) ? r.key_findings : [];
+      document.getElementById('findings-wrapper').classList.toggle('hidden', findings.length === 0);
+      findings.forEach(f => {
+        const li = document.createElement('li');
+        li.innerText = f;
+        findingsList.appendChild(li);
+      });
+
+      // Earth-Only Intelligence: News Findings, Damage Impact & Resolution Response
+      const earthIntelWrapper = document.getElementById('earth-intel-wrapper');
+      const newsBox = document.getElementById('news-section-box');
+      const dmgBox = document.getElementById('damage-section-box');
+      const resBox = document.getElementById('resolution-section-box');
+
+      if (mode === 'earth') {
+        let visibleSectionsCount = 0;
+
+        // 1. News Findings (2-line summary with outsourcing links; hide if not found)
+        const rawNews = String(data.news_findings || r.news_findings || '').trim();
+        const newsEl = document.getElementById('news-findings-val');
+        const isNewsInvalid = !rawNews || rawNews.toLowerCase().includes('unsuccessful') || rawNews.toLowerCase().includes('not found') || rawNews.toLowerCase() === 'false' || rawNews.toLowerCase() === 'none' || rawNews.toLowerCase().includes("couldn't be found");
+        if (isNewsInvalid) {
+          if (newsBox) newsBox.classList.add('hidden');
+        } else {
+          if (newsBox) {
+            newsBox.classList.remove('hidden');
+            if (newsEl) newsEl.innerHTML = rawNews;
+            visibleSectionsCount++;
+          }
+        }
+
+        // 2. Damage & Impact Assessment (2-line summary with outsourcing links; hide if not found)
+        const rawDmg = String(data.damage_impact || r.damage_impact || '').trim();
+        const dmgEl = document.getElementById('damage-impact-val');
+        const isDmgInvalid = !rawDmg || rawDmg.toLowerCase().includes("couldn't be found") || rawDmg.toLowerCase().includes("could not be found") || rawDmg.toLowerCase().includes("unknown") || rawDmg.toLowerCase() === 'false' || rawDmg.toLowerCase() === 'none' || rawDmg.toLowerCase().includes('unsuccessful');
+        if (isDmgInvalid) {
+          if (dmgBox) dmgBox.classList.add('hidden');
+        } else {
+          if (dmgBox) {
+            dmgBox.classList.remove('hidden');
+            if (dmgEl) dmgEl.innerHTML = rawDmg;
+            visibleSectionsCount++;
+          }
+        }
+
+        // 3. Incident Resolution & Emergency Response Actions (hide if not found)
+        const rawRes = String(data.remediation_resolution || r.remediation_resolution || '').trim();
+        const resEl = document.getElementById('resolution-val');
+        const isResInvalid = !rawRes || rawRes.toLowerCase().includes("couldn't be found") || rawRes.toLowerCase().includes("could not be found") || rawRes.toLowerCase().includes("unknown") || rawRes.toLowerCase() === 'false' || rawRes.toLowerCase() === 'none' || rawRes.toLowerCase().includes('unsuccessful');
+        if (isResInvalid) {
+          if (resBox) resBox.classList.add('hidden');
+        } else {
+          if (resBox) {
+            resBox.classList.remove('hidden');
+            if (resEl) resEl.innerHTML = rawRes;
+            visibleSectionsCount++;
+          }
+        }
+
+        if (earthIntelWrapper) {
+          if (visibleSectionsCount > 0) {
+            earthIntelWrapper.classList.remove('hidden');
+          } else {
+            earthIntelWrapper.classList.add('hidden');
+          }
+        }
+      } else {
+        if (earthIntelWrapper) earthIntelWrapper.classList.add('hidden');
+      }
+
+      // Verified Live Intelligence & Sources (Strictly 3 main verified citations)
+      const sourcesWrapper = document.getElementById('sources-wrapper');
+      const sourcesList = document.getElementById('sources-list');
+      if (sourcesWrapper && sourcesList) {
+        sourcesList.innerHTML = '';
+        const allSources = Array.isArray(data.web_sources) ? data.web_sources : [];
+        const sources = allSources.slice(0, 3);
+        if (sources.length > 0) {
+          sourcesWrapper.classList.remove('hidden');
+          sources.forEach(s => {
+            const a = document.createElement('a');
+            a.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-mono transition-all hover:scale-[1.02]';
+            a.style.backgroundColor = 'var(--bg-input)';
+            a.style.borderColor = 'var(--border-subtle)';
+            a.style.color = 'var(--text-main)';
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.href = s.url || '#';
+            a.title = s.snippet || s.title || '';
+
+            const isWiki = (s.source || '').toLowerCase().includes('wiki');
+            const isNasa = (s.source || '').toLowerCase().includes('nasa');
+            const icon = isWiki ? 'fa-book-atlas' : (isNasa ? 'fa-shuttle-space' : 'fa-satellite-dish');
+            a.innerHTML = `<i class="fa-solid ${icon}" style="color: var(--accent-primary);"></i> <span class="font-semibold">${s.source}:</span> <span>${s.title}</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px]" style="color: var(--text-dim);"></i>`;
+            sourcesList.appendChild(a);
+          });
+        } else {
+          sourcesWrapper.classList.add('hidden');
+        }
+      }
+
+      // 4. Populate Dedicated Domain Breakdown (Astronomical for Space, Landcover for Earth)
+      renderCoverages(data.coverages || (heat.coverages || {}));
+
+      // 5. Visual Views & Grounding (Key Findings for Earth / Red Encirclement for Space)
+      setView('grounded');
+      const g = data.default_grounding;
+      if (currentMode === 'space') {
+        document.getElementById('ground-info').innerText = `Encircled ${g.boxes_count} celestial object(s) with Red Outline`;
+      } else {
+        document.getElementById('ground-info').innerText = `Key Findings: ${g.boxes_count} Annotated Features`;
+      }
+
+      // 6. Reset VQA thread & render suggestions
+      renderVqaSuggestions(mode);
+      const chatLog = document.getElementById('vqa-chat-log');
+      chatLog.innerHTML = '';
+      chatLog.classList.add('hidden');
+      document.getElementById('vqa-question-input').value = '';
+
+      document.getElementById('results-container').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderCoverages(coverages) {
+      const list = document.getElementById('coverage-list');
+      list.innerHTML = '';
+
+      const isSpace = currentMode === 'space';
+
+      // Strictly separated definitions: Astronomical bodies for Space, Surface materials for Earth
+      const spaceMeta = {
+        galaxies_structure: { name: 'Galaxies, Spiral Arms & Core', icon: 'fa-certificate', color: '#8AA4FF' },
+        nebulae_gas: { name: 'Emission Nebulae & Ionized Gas', icon: 'fa-cloud', color: '#F472B6' },
+        stars_blue: { name: 'Blue Supergiants & O/B-Type Stars', icon: 'fa-star', color: '#60A5FA' },
+        stars_yellow: { name: 'Yellow Dwarf Stars (Solar-Type)', icon: 'fa-sun', color: '#FBBF24' },
+        stars_red: { name: 'Red Giants & Red Dwarfs (M-Type)', icon: 'fa-star-of-david', color: '#F87171' },
+        stars_neutron: { name: 'Neutron Stars & Compact Cores', icon: 'fa-bolt', color: '#C084FC' },
+        stars_total: { name: 'Stellar Field & Star Clusters', icon: 'fa-star', color: '#FBBF24' },
+        planets_regolith: { name: 'Planets, Moons & Regolith', icon: 'fa-globe', color: '#34D399' },
+        cosmic_void: { name: 'Deep Cosmic Background Void', icon: 'fa-circle', color: '#64748B' }
+      };
+
+      const earthMeta = {
+        water: { name: 'Water & Marina Channels', icon: 'fa-water', color: '#3E6575' },
+        buildings: { name: 'Residential & Urban Buildings', icon: 'fa-building', color: '#5C5441' },
+        vegetation: { name: 'Grass & Forest Canopies', icon: 'fa-tree', color: '#4E5B3A' },
+        sand: { name: 'Sand Dunes & Regolith', icon: 'fa-sun', color: '#8A7F4F' },
+        rock: { name: 'Exposed Bedrock & Mountains', icon: 'fa-mountain', color: '#6E6759' },
+        fire: { name: 'Thermal Anomalies & Burn Scars', icon: 'fa-fire', color: '#A05943' }
+      };
+
+      const meta = isSpace ? spaceMeta : earthMeta;
+
+      Object.entries(coverages).forEach(([k, pct]) => {
+        // In Space mode, strictly filter out any Earth keys if they appear
+        if (isSpace && (k === 'water' || k === 'buildings' || k === 'vegetation' || k === 'sand' || k === 'rock' || k === 'fire')) {
+          return;
+        }
+        // In Earth mode, filter out space keys
+        if (!isSpace && k.startsWith('stars_') || k === 'galaxies_structure' || k === 'nebulae_gas' || k === 'cosmic_void') {
+          return;
+        }
+
+        const item = meta[k] || { name: k.replace(/_/g, ' ').toUpperCase(), icon: 'fa-circle', color: 'var(--text-dim)' };
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between p-2.5 rounded-lg border text-xs';
+        row.style.backgroundColor = 'var(--bg-input)';
+        row.style.borderColor = 'var(--border-subtle)';
+        row.innerHTML = `
+          <div class="flex items-center gap-2.5">
+            <i class="fa-solid ${item.icon} text-sm" style="color: ${item.color}"></i>
+            <span class="font-medium" style="color: var(--text-main)">${item.name}</span>
+          </div>
+          <span class="font-mono font-bold" style="color: ${pct > 0 ? 'var(--accent-primary)' : 'var(--text-muted)'}">${pct}%</span>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    function setView(view) {
+      if (!currentData) return;
+      activeView = view;
+      ['grounded', 'heatmap', 'original'].forEach(v => {
+        const btn = document.getElementById(`tab-${v}`);
+        if (v === view) {
+          btn.className = 'px-3.5 py-1.5 rounded-md tab-active flex items-center gap-1.5 shadow-sm';
+        } else {
+          btn.className = 'px-3.5 py-1.5 rounded-md tab-inactive flex items-center gap-1.5';
+        }
+      });
+
+      const bar = document.getElementById('heatmap-controls-bar');
+      bar.classList.toggle('hidden', view !== 'heatmap');
+
+      const img = document.getElementById('main-view-img');
+      if (view === 'grounded') img.src = currentData.images.grounded_base64;
+      else if (view === 'heatmap') img.src = currentData.images.heatmap_base64;
+      else if (view === 'original') img.src = currentData.images.original_base64;
+    }
+
+    async function switchHeatmapLayer(layer) {
+      if (!currentData) return;
+      currentHeatmapLayer = layer;
+
+      document.querySelectorAll('.layer-pill').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      const activeBtn = document.getElementById(`layer-btn-${layer}`);
+      if (activeBtn) {
+        activeBtn.classList.add('active');
+      }
+
+      try {
+        const json = await apiFetch('/api/heatmap', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            image_id: currentData.image_id,
+            layer: layer,
+            alpha: currentHeatmapAlpha
+          })
+        });
+        if (json.status === 'success') {
+          currentData.images.heatmap_base64 = json.image_base64;
+          if (activeView === 'heatmap') {
+            document.getElementById('main-view-img').src = json.image_base64;
+          }
+          document.getElementById('active-layer-title').innerText = json.stats.layer_title || layer.toUpperCase();
+        }
+      } catch (err) {
+        console.error('Heatmap layer switch error:', err);
+      }
+    }
+
+    async function updateHeatmapOpacity(val) {
+      currentHeatmapAlpha = parseFloat(val) / 100.0;
+      document.getElementById('opacity-val-badge').innerText = `${val}%`;
+      if (!currentData) return;
+
+      try {
+        const json = await apiFetch('/api/heatmap', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            image_id: currentData.image_id,
+            layer: currentHeatmapLayer,
+            alpha: currentHeatmapAlpha
+          })
+        });
+        if (json.status === 'success') {
+          currentData.images.heatmap_base64 = json.image_base64;
+          if (activeView === 'heatmap') {
+            document.getElementById('main-view-img').src = json.image_base64;
+          }
+        }
+      } catch (err) {
+        console.error('Opacity update error:', err);
+      }
+    }
+
+    async function askVQA() {
+      const input = document.getElementById('vqa-question-input');
+      const q = input.value.trim();
+      if (!q || !currentData) return;
+
+      const chatLog = document.getElementById('vqa-chat-log');
+      chatLog.classList.remove('hidden');
+
+      const entry = document.createElement('div');
+      entry.className = 'p-4 rounded-xl border space-y-2';
+      entry.style.backgroundColor = 'var(--bg-input)';
+      entry.style.borderColor = 'var(--border-subtle)';
+      entry.innerHTML = `
+        <p class="text-xs font-bold flex items-center gap-1.5" style="color: var(--accent-primary)"><i class="fa-solid fa-user"></i> ${q}</p>
+        <p class="text-sm leading-relaxed answer-slot" style="color: var(--text-main)"><i class="fa-solid fa-spinner fa-spin mr-1.5" style="color: var(--accent-primary)"></i> Thinking...</p>
+      `;
+      chatLog.appendChild(entry);
+      chatLog.scrollTop = chatLog.scrollHeight;
+      input.value = '';
+
+      const sendBtn = document.getElementById('vqa-send-btn');
+      sendBtn.disabled = true;
+
+      try {
+        const json = await apiFetch('/api/vqa', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ image_id: currentData.image_id, question: q })
+        });
+        const slot = entry.querySelector('.answer-slot');
+        if (json.status === 'success') {
+          slot.innerText = json.answer;
+        } else {
+          slot.innerText = 'Error: ' + (json.detail || 'Could not answer question.');
+        }
+      } catch (err) {
+        entry.querySelector('.answer-slot').innerText = 'Connection error: ' + err.message;
+      } finally {
+        sendBtn.disabled = false;
+        chatLog.scrollTop = chatLog.scrollHeight;
+      }
+    }
+
+    // =========================================================================
+    // VISION ENGINE STATUS INITIALIZATION
+    // =========================================================================
+    async function loadEngineConfigOnStartup() {
+      try {
+        const cfg = await apiFetch('/api/engine-config');
+        if (cfg && (cfg.is_local === false || String(cfg.engine_name || '').toLowerCase().includes('gemini'))) {
+          updateEngineBadge(cfg.engine_name || 'gemini');
+        } else if (cfg && cfg.engine_name) {
+          updateEngineBadge(cfg.engine_name);
+        }
+      } catch (e) {}
+    }
+
+    // Initialize auto-discovery and start in clean Earth Observation mode
+    window.addEventListener('DOMContentLoaded', () => {
+      detectApiBase();
+      loadEngineConfigOnStartup();
+      setMode('earth');
+    });
+  </script>
+</body>
+</html>

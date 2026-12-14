@@ -1,0 +1,12 @@
+torch>=2.0.0
+torchvision
+rasterio
+tifffile
+numpy
+scipy
+matplotlib
+tqdm
+albumentations
+segmentation-models-pytorch
+google-genai
+python-dotenv
